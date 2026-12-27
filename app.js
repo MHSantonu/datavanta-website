@@ -587,16 +587,77 @@ function renderServices() {
 
   const addBtn = document.getElementById('addServiceToScope');
   if (addBtn) {
-    addBtn.addEventListener('click', () => {
-      if (!state.selectedServices.includes(active.title)) {
-        state.selectedServices.push(active.title);
-      }
-      renderScopeOptions();
-      updateScopeSummary();
-      document.getElementById('scope').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Added "${active.title}" to your project scope.`);
+    addBtn.addEventListener('click', () => addServiceToScope(active.title));
+  }
+
+  // Mobile-native inline Services Accordion
+  const accordion = document.getElementById('serviceAccordion');
+  if (accordion) {
+    accordion.innerHTML = SERVICES.map((s) => {
+      const isOpen = s.id === state.activeService;
+      return `
+        <article class="acc-card ${isOpen ? 'is-open' : ''}">
+          <button type="button" class="acc-trigger" aria-expanded="${isOpen}" data-acc-service="${s.id}">
+            <span>
+              <span class="acc-title">${s.title}</span>
+              <span class="acc-sub">${s.short}</span>
+            </span>
+            <span class="acc-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="acc-panel">
+            <div style="margin-bottom:12px"><span class="service-pill">${s.pill}</span></div>
+            <p class="service-pitch">${s.pitch}</p>
+            <div class="service-columns">
+              <div>
+                <div class="preview-label">Core Deliverables</div>
+                <ul class="detail-list">
+                  ${s.deliverables.map((d) => `<li>${d}</li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <div class="preview-label">Supported Output Formats</div>
+                <div class="format-chips">
+                  ${s.formats.map((f) => `<span class="format-chip">${f}</span>`).join('')}
+                </div>
+                <div class="preview-label">Best Fit</div>
+                <div class="service-usecase">${s.useCase}</div>
+              </div>
+            </div>
+            <div class="service-detail-actions">
+              <button type="button" class="btn btn--primary btn--sm" data-acc-add="${s.title}">+ Add "${s.title}" to My Scope</button>
+              <a class="btn btn--ghost" href="#portfolio" style="justify-content:center">See sample output ↓</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    accordion.querySelectorAll('[data-acc-service]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.accService;
+        state.activeService = state.activeService === id ? '' : id;
+        renderServices();
+      });
+    });
+
+    accordion.querySelectorAll('[data-acc-add]').forEach((btn) => {
+      btn.addEventListener('click', () => addServiceToScope(btn.dataset.accAdd));
     });
   }
+}
+
+function addServiceToScope(title) {
+  if (!state.selectedServices.includes(title)) {
+    state.selectedServices.push(title);
+  }
+  renderScopeOptions();
+  updateScopeSummary();
+  document.getElementById('scope').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Added "${title}" to your project scope.`);
 }
 
 /* ---------- 3. Interactive Portfolio ("Proof of Precision") ---------- */
@@ -979,6 +1040,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navLinks && navLinks.classList.contains('is-open')) {
       navLinks.classList.remove('is-open');
+      menuToggle?.classList.remove('is-open');
       menuToggle?.setAttribute('aria-expanded', 'false');
     }
   });
@@ -989,11 +1051,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('is-open');
+      menuToggle.classList.toggle('is-open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
     });
     navLinks.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => {
         navLinks.classList.remove('is-open');
+        menuToggle.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
