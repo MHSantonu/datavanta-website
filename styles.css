@@ -2055,7 +2055,8 @@ h3 {
 
   .hero-meta {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 6px;
     font-size: 11.5px;
   }
