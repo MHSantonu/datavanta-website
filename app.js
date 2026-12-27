@@ -413,7 +413,12 @@ function renderHeroPreview() {
       </div>
       <div>
         <div class="preview-label">Structured Output (JSON)</div>
-        <pre class="code-snippet">{"lang": ["bn", "en"], "intent": "payment_failure", "sentiment": "negative", "qa_verified": true}</pre>
+        <pre class="code-snippet">{
+  "lang": ["bn", "en"],
+  "intent": "payment_failure",
+  "sentiment": "negative",
+  "qa_verified": true
+}</pre>
       </div>
       <div class="preview-footer">
         <span>Sample Capability Preview</span>

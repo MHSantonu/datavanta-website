@@ -251,7 +251,8 @@ h3 {
 .btn--ghost {
   background-color: transparent;
   color: var(--accent);
-  padding: 8px 0;
+  padding: 10px 0;
+  min-height: 44px;
 }
 
 .btn--ghost:hover {
@@ -259,7 +260,8 @@ h3 {
 }
 
 .btn--sm {
-  padding: 9px 15px;
+  padding: 10px 16px;
+  min-height: 44px;
   font-size: 13px;
 }
 
@@ -381,11 +383,14 @@ h3 {
 
 .menu-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-primary);
 }
@@ -474,7 +479,11 @@ h3 {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  padding: 6px 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -561,6 +570,8 @@ h3 {
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   color: var(--ink-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
   overflow-x: auto;
   margin: 0;
 }
@@ -581,8 +592,8 @@ h3 {
 }
 
 .play-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 0;
   background: var(--accent);
@@ -954,7 +965,8 @@ h3 {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 16px;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -1060,7 +1072,8 @@ h3 {
 .inspector-btn {
   border: 0;
   background: transparent;
-  padding: 4px 11px;
+  min-height: 36px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1391,8 +1404,11 @@ h3 {
   border: 0;
   color: #fdfcfa;
   font-weight: 500;
-  padding: 2px 6px;
-  margin-right: -6px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  margin-right: -10px;
   border-radius: 6px;
   transition: background-color var(--transition);
 }
@@ -1402,16 +1418,25 @@ h3 {
 }
 
 .progress-seg {
-  height: 5px;
+  height: 44px;
   flex: 1;
-  border-radius: 99px;
-  background: var(--border);
+  background: transparent;
   border: 0;
   padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.progress-seg::after {
+  content: "";
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--border);
   transition: background-color var(--transition);
 }
 
-.progress-seg.is-done {
+.progress-seg.is-done::after {
   background: var(--accent);
 }
 
@@ -1715,9 +1740,15 @@ h3 {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 8px 24px;
   font-size: 13.5px;
   color: #b7c1bd;
+}
+
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .footer-links a:hover {
@@ -1774,7 +1805,33 @@ h3 {
   .language-layout,
   .scope-grid,
   .faq-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .service-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-tab {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+  }
+
+  .service-tab-sub,
+  .service-tab > span[aria-hidden="true"] {
+    display: none;
   }
 
   .trust-grid {
@@ -1787,16 +1844,20 @@ h3 {
     padding: 22px 0;
   }
 
+  .trust-item:last-child {
+    border-bottom: 0;
+  }
+
   .process-steps {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .process-detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .portfolio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1817,10 +1878,16 @@ h3 {
     right: 0;
     background: var(--bg-primary);
     border-bottom: 1px solid var(--border);
-    padding: 20px 24px 24px;
+    padding: 12px 24px 20px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   .nav-links.is-open {
@@ -1833,7 +1900,10 @@ h3 {
 
   .nav-mobile-cta {
     display: inline-flex;
-    margin-top: 6px;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
   }
 
   .menu-toggle {
@@ -1910,23 +1980,118 @@ h3 {
   .rlhf-grid,
   .option-grid,
   .form-grid,
-  .language-chips,
   .trust-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Compact 2-column language chips on mobile so detail panel stays visible */
+  .language-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .lang-btn {
+    padding: 12px 14px;
+    min-height: 68px;
+  }
+
+  .lang-native {
+    font-size: 16px;
+  }
+
+  .lang-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  /* Horizontal scrollable portfolio filters (single row) */
+  .filter-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Clean full-width segmented toggle in portfolio cards on mobile */
+  .inspector-format {
+    display: none;
+  }
+
+  .inspector-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inspector-btn {
+    min-height: 40px;
+    padding: 8px 8px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  /* Horizontal swipeable HITL process pills so deliverable panel stays in view */
+  .process-steps {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .process-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .step-card {
+    flex: 0 0 auto;
+    min-width: 132px;
+    padding: 12px 14px;
+  }
+
+  .step-card h3 {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+  }
+
+  .step-card p {
+    display: none;
+  }
+
+  /* Full-width stacked handoff buttons in Scope Builder Step 4 */
+  .handoff-actions {
+    flex-direction: column;
+  }
+
+  .handoff-actions .btn {
+    width: 100%;
+    min-height: 48px;
   }
 
   .service-detail,
   .lang-panel,
   .scope-sidebar,
   .scope-main {
-    padding: 26px 22px;
-  }
-
-  .process-steps {
-    grid-template-columns: 1fr;
+    padding: 24px 20px;
   }
 
   .case-specs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
