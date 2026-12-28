@@ -36,7 +36,7 @@ const CONTENT = {
     ledger2Value: 'Urdu · Indonesian +',
     ledger3Label: 'Onboarding',
     ledger3Value: 'Pilot-First (50–100 Samples)',
-    ledger4Label: 'Direct Channels',
+    ledger4Label: 'Channels',
     ledger4Value: 'Email · WhatsApp · WeChat',
 
     srvEyebrow: '01 · Services',
@@ -200,8 +200,8 @@ const CONTENT = {
     ledger2Value: '乌尔都语 · 印尼语等',
     ledger3Label: '启动方式',
     ledger3Value: '支持 50–100 条小批量试标',
-    ledger4Label: '直连沟通渠道',
-    ledger4Value: '邮箱 · 微信 (WeChat) · WhatsApp',
+    ledger4Label: '沟通渠道',
+    ledger4Value: '邮箱 · 微信 · WhatsApp',
 
     srvEyebrow: '01 · 核心服务',
     srvTitle: '面向高准确率的端到端 AI 数据服务。',
@@ -494,28 +494,66 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang));
   });
 
-  // Mobile Menu
+  // Mobile Menu + Backdrop Scrim
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const closeMenu = () => {
+    navLinks.classList.remove('is-open');
+    navBackdrop?.classList.remove('is-open');
+    menuBtn.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
   menuBtn.addEventListener('click', () => {
     const open = navLinks.classList.toggle('is-open');
+    navBackdrop?.classList.toggle('is-open', open);
     menuBtn.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
   });
-  navLinks.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => {
-      navLinks.classList.remove('is-open');
-      menuBtn.classList.remove('is-open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
+  navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  navBackdrop?.addEventListener('click', closeMenu);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
-      navLinks.classList.remove('is-open');
-      menuBtn.classList.remove('is-open');
-      menuBtn.setAttribute('aria-expanded', 'false');
+      closeMenu();
     }
   });
+
+  // Clean Scroll-Spy for Sticky Header
+  const spyLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+    .filter((a) => !a.classList.contains('nav-mobile-cta'));
+  const spyTargets = spyLinks
+    .map((link) => ({ link, el: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter((t) => t.el);
+
+  const updateSpy = () => {
+    const clear = () => spyLinks.forEach((l) => l.classList.remove('is-active'));
+    if (window.scrollY < 200) {
+      clear();
+      return;
+    }
+    let active = null;
+    for (const item of spyTargets) {
+      const r = item.el.getBoundingClientRect();
+      if (r.top <= 150 && r.bottom > 150) {
+        active = item.link;
+        break;
+      }
+    }
+    clear();
+    if (active) active.classList.add('is-active');
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateSpy();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+  updateSpy();
 
   // Form Submission (Email)
   document.getElementById('contactForm').addEventListener('submit', (e) => {
