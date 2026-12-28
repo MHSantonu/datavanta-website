@@ -260,8 +260,8 @@ const LANGUAGES = [
   {
     id: 'custom',
     native: '+ Other',
-    name: 'On-Demand Languages',
-    tier: 'Extended Network',
+    name: 'On-Demand',
+    tier: 'Custom',
     isCore: false,
     codes: 'Custom Scope',
     nuance: 'Need Tamil, Marathi, Malay, Nepali, or another regional language? We can source and calibrate contributors through our extended network.',
@@ -421,7 +421,7 @@ function renderHeroPreview() {
 }</pre>
       </div>
       <div class="preview-footer">
-        <span>Sample Capability Preview</span>
+        <span>Sample Preview</span>
         <span>bn-BD · Dual-Pass QA</span>
       </div>
     `;
@@ -448,7 +448,7 @@ function renderHeroPreview() {
         </div>
       </div>
       <div class="preview-footer">
-        <span>Click play to preview timestamp sync</span>
+        <span>Tap play for sync</span>
         <span>Speaker + Noise Tags</span>
       </div>
     `;
@@ -758,7 +758,7 @@ function renderLanguages() {
   const active = LANGUAGES.find((l) => l.id === state.activeLanguage) || LANGUAGES[0];
   panel.innerHTML = `
     <div class="lang-panel-head">
-      <h3>${active.name} <span style="color:var(--ink-muted);font-weight:500">· ${active.native}</span></h3>
+      <h3>${active.name} <span class="lang-native-inline">· ${active.native}</span></h3>
       <span class="lang-codes">${active.codes}</span>
     </div>
     <div class="lang-detail-grid">
@@ -1039,28 +1039,29 @@ document.addEventListener('DOMContentLoaded', () => {
   // Escape closes mobile menu
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navLinks && navLinks.classList.contains('is-open')) {
-      navLinks.classList.remove('is-open');
-      menuToggle?.classList.remove('is-open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
+      closeMobileMenu();
     }
   });
 
-  // Mobile Menu
+  // Mobile Menu + Backdrop Scrim
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const closeMobileMenu = () => {
+    navLinks?.classList.remove('is-open');
+    navBackdrop?.classList.remove('is-open');
+    menuToggle?.classList.remove('is-open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  };
   if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('is-open');
+      navBackdrop?.classList.toggle('is-open', open);
       menuToggle.classList.toggle('is-open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
     });
-    navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('is-open');
-        menuToggle.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+    navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMobileMenu));
+    navBackdrop?.addEventListener('click', closeMobileMenu);
   }
 
   // Hero Preview Tabs
@@ -1186,52 +1187,65 @@ async function copyDirectChannel(label, value) {
 }
 
 function initObservers() {
-  if (!('IntersectionObserver' in window)) return;
+  // Accurate Scroll-Spy for Sticky Navigation
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+    .filter((a) => a.getAttribute('href') !== '#scope');
 
-  // Scroll Reveal for sections
-  const revealTargets = document.querySelectorAll('.section .container');
-  revealTargets.forEach((el) => el.classList.add('reveal'));
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
+  const trackedSections = navLinks
+    .map((link) => ({ link, el: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter((item) => item.el);
+
+  const scopeEl = document.getElementById('scope');
+
+  const updateActiveNav = () => {
+    const clearAll = () => {
+      navLinks.forEach((l) => {
+        l.classList.remove('is-active');
+        l.removeAttribute('aria-current');
       });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-  );
-  revealTargets.forEach((el) => revealObserver.observe(el));
+    };
 
-  // Active Navigation Highlight
-  const navMap = new Map();
-  document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
-    const id = link.getAttribute('href').slice(1);
-    if (id && id !== 'scope') navMap.set(id, link);
-  });
+    // At the Hero top, no nav item should be underlined
+    if (window.scrollY < 240) {
+      clearAll();
+      return;
+    }
 
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navMap.forEach((link) => {
-            link.classList.remove('is-active');
-            link.removeAttribute('aria-current');
-          });
-          const activeLink = navMap.get(entry.target.id);
-          if (activeLink) {
-            activeLink.classList.add('is-active');
-            activeLink.setAttribute('aria-current', 'location');
-          }
-        }
+    // If currently in #scope (CTA section), clear section links cleanly
+    if (scopeEl) {
+      const sr = scopeEl.getBoundingClientRect();
+      if (sr.top <= 160 && sr.bottom > 160) {
+        clearAll();
+        return;
+      }
+    }
+
+    let current = null;
+    for (const item of trackedSections) {
+      const rect = item.el.getBoundingClientRect();
+      if (rect.top <= 160 && rect.bottom > 160) {
+        current = item.link;
+        break;
+      }
+    }
+
+    clearAll();
+    if (current) {
+      current.classList.add('is-active');
+      current.setAttribute('aria-current', 'location');
+    }
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateActiveNav();
+        ticking = false;
       });
-    },
-    { rootMargin: '-35% 0px -55% 0px' }
-  );
+      ticking = true;
+    }
+  }, { passive: true });
 
-  navMap.forEach((_, id) => {
-    const sec = document.getElementById(id);
-    if (sec) sectionObserver.observe(sec);
-  });
+  updateActiveNav();
 }

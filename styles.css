@@ -114,7 +114,7 @@ button:active,
 }
 
 .section {
-  padding: 104px 0;
+  padding: 88px 0;
   scroll-margin-top: 80px;
 }
 
@@ -137,21 +137,23 @@ button:active,
   top: 16px;
 }
 
-/* Subtle Scandinavian Scroll Reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+/* Mobile Menu Backdrop Scrim */
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(28, 33, 32, 0.36);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.nav-backdrop.is-open {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .section--alt {
@@ -695,6 +697,8 @@ h3 {
   padding: 2px 6px;
   border-radius: 4px;
   margin: 0 3px;
+  white-space: nowrap;
+  display: inline-block;
 }
 
 /* RLHF Preview */
@@ -759,11 +763,13 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1291,7 +1297,7 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .language-chips {
@@ -1356,16 +1362,26 @@ h3 {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .lang-panel-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 22px;
+}
+
+.lang-native-inline {
+  color: var(--ink-muted);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .lang-panel-head h3 {
@@ -1994,7 +2010,11 @@ h3 {
   }
 
   .section {
-    padding: 72px 0;
+    padding: 56px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
   }
 
   .nav-links {
@@ -2003,9 +2023,10 @@ h3 {
     top: 76px;
     left: 0;
     right: 0;
-    background: var(--bg-primary);
+    background: var(--bg-card);
     border-bottom: 1px solid var(--border);
-    padding: 12px 24px 20px;
+    box-shadow: 0 16px 36px rgba(28, 33, 32, 0.12);
+    padding: 12px 24px 22px;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
@@ -2082,14 +2103,22 @@ h3 {
     display: none;
   }
 
+  .trust-item {
+    padding: 16px 0;
+  }
+
   .preview-topbar {
-    padding: 12px 14px;
+    padding: 10px 14px;
     gap: 8px;
   }
 
   .preview-tabs {
-    width: 100%;
+    flex: 1;
     justify-content: space-between;
+  }
+
+  .preview-badge {
+    display: none;
   }
 
   .preview-tab {
@@ -2100,7 +2129,7 @@ h3 {
   }
 
   .preview-body {
-    padding: 18px 16px;
+    padding: 16px 14px;
     min-height: auto;
   }
 
@@ -2135,14 +2164,16 @@ h3 {
     margin-top: 4px;
   }
 
-  /* Horizontal scrollable portfolio filters (single row) */
+  /* Horizontal scrollable portfolio filters with subtle right fade affordance */
   .filter-group {
     flex-wrap: nowrap;
     overflow-x: auto;
     width: 100%;
-    padding-bottom: 4px;
+    padding: 0 28px 4px 0;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
 
   .filter-group::-webkit-scrollbar {
@@ -2152,6 +2183,17 @@ h3 {
   .filter-btn {
     flex: 0 0 auto;
     white-space: nowrap;
+    padding: 8px 14px;
+  }
+
+  .case-card {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .inspector-view {
+    min-height: auto;
+    padding: 14px;
   }
 
   /* Clean full-width segmented toggle in portfolio cards on mobile */
@@ -2172,15 +2214,17 @@ h3 {
     line-height: 1.25;
   }
 
-  /* Horizontal swipeable HITL process pills so deliverable panel stays in view */
+  /* Horizontal swipeable HITL process pills with subtle right fade affordance */
   .process-steps {
     display: flex;
     overflow-x: auto;
     gap: 10px;
-    padding-bottom: 4px;
-    margin-bottom: 16px;
+    padding: 0 28px 4px 0;
+    margin-bottom: 14px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
 
   .process-steps::-webkit-scrollbar {
@@ -2189,38 +2233,62 @@ h3 {
 
   .step-card {
     flex: 0 0 auto;
-    min-width: 132px;
+    min-width: 124px;
     padding: 12px 14px;
   }
 
   .step-card h3 {
     margin: 4px 0 0;
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
   .step-card p {
     display: none;
   }
 
-  /* Full-width stacked handoff buttons in Scope Builder Step 4 */
+  /* Mobile Scope Builder: Interactive Builder FIRST, Direct Channels below */
+  .scope-main {
+    order: -1;
+    min-height: auto;
+  }
+
+  .scope-sidebar {
+    order: 1;
+    gap: 20px;
+  }
+
+  /* Compact Step 4 handoff buttons: primary full-width, WhatsApp + WeChat side-by-side */
   .handoff-actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .handoff-actions .handoff-primary {
+    grid-column: 1 / -1;
   }
 
   .handoff-actions .btn {
     width: 100%;
-    min-height: 48px;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 13px;
   }
 
   .service-detail,
   .lang-panel,
   .scope-sidebar,
   .scope-main {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 
   .case-specs {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .footer-links {
+    gap: 2px 18px;
   }
 }
 
