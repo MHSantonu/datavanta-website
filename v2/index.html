@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DATAVANTA — Multilingual AI data collection, annotation, speech transcription, and human quality assurance.">
+  <meta name="theme-color" content="#f9f8f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DATAVANTA — Multilingual AI Data Solutions">
+  <meta property="og:description" content="Precision multilingual AI data collection, annotation, speech transcription, and human-in-the-loop quality assurance.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b433c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='34'%3ED%3C/text%3E%3C/svg%3E">
+  <title>DATAVANTA — Multilingual AI Data Solutions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Minimal Sticky Header with EN / 中文 Toggle -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="DATAVANTA Home">
+          <span class="brand-mark">D</span>
+          <span>
+            <span class="brand-name">DATAVANTA</span>
+            <span class="brand-sub" data-i18n="brandSub">AI Data Solutions</span>
+          </span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#work" data-i18n="navWork">Work</a>
+          <a href="#languages" data-i18n="navLanguages">Languages</a>
+          <a href="#process" data-i18n="navProcess">Process</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+          <a class="btn btn--primary btn--sm nav-mobile-cta" href="#contact" data-i18n="navCta">Start a Pilot →</a>
+        </div>
+
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-opt is-active" data-set-lang="en">EN</button>
+            <button type="button" class="lang-opt" data-set-lang="zh">中文</button>
+          </div>
+
+          <a class="btn btn--primary btn--sm nav-cta" href="#contact" data-i18n="navCta">Start a Pilot →</a>
+
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow">Multilingual AI Data Partner</div>
+          <h1 data-i18n-html="heroTitle">Precision multilingual data for <span class="serif-accent">modern AI</span>.</h1>
+          <p class="lead" data-i18n="heroLead">
+            We help AI teams collect, annotate, transcribe, and evaluate high-accuracy datasets across South and Southeast Asian languages—backed by structured human QA.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact" data-i18n="heroPrimary">Start a Pilot →</a>
+            <a class="btn btn--secondary" href="#work" data-i18n="heroSecondary">Selected Work</a>
+          </div>
+        </div>
+
+        <aside class="hero-ledger" aria-label="Capability summary">
+          <div class="ledger-title" data-i18n="ledgerTitle">Operational Profile</div>
+          <div class="ledger-row">
+            <span data-i18n="ledger1Label">Core Languages</span>
+            <strong data-i18n="ledger1Value">Bengali · Hindi · English</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="ledger2Label">Partner Network</span>
+            <strong data-i18n="ledger2Value">Urdu · Indonesian +</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="ledger3Label">Onboarding</span>
+            <strong data-i18n="ledger3Value">Pilot-First (50–100 Samples)</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="ledger4Label">Direct Channels</span>
+            <strong data-i18n="ledger4Value">Email · WhatsApp · WeChat</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Services -->
+    <section class="section section--soft" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="srvEyebrow">01 · Services</div>
+          <h2 data-i18n="srvTitle">End-to-end AI data operations, built for accuracy.</h2>
+          <p class="lead" data-i18n="srvLead">Clear deliverables across text, speech, vision, and human evaluation—adapted to your guidelines and output schema.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated cleanly by app.js based on active language -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Work / Portfolio -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="workEyebrow">02 · Capability Portfolio</div>
+          <h2 data-i18n="workTitle">Sample workflows across core AI modalities.</h2>
+          <p class="lead" data-i18n="workLead">Representative capability samples illustrating how we structure regional language nuance, acoustic tags, and human evaluation.</p>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Populated cleanly by app.js based on active language -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Languages -->
+    <section class="section section--soft" id="languages">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="langEyebrow">03 · Language Coverage</div>
+          <h2 data-i18n="langTitle">Native fluency across regional dialects and code-mixing.</h2>
+          <p class="lead" data-i18n="langLead">In-house core language teams complemented by vetted partner networks for scalable regional delivery.</p>
+        </div>
+
+        <div class="lang-grid" id="langGrid">
+          <!-- Populated cleanly by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="procEyebrow">04 · How We Work</div>
+          <h2 data-i18n="procTitle">Simple, transparent delivery from pilot to scale.</h2>
+          <p class="lead" data-i18n="procLead">Every engagement starts with guideline alignment and a small sample validation before full production.</p>
+        </div>
+
+        <div class="process-grid" id="processGrid">
+          <!-- Populated cleanly by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Direct Contact -->
+    <section class="section section--soft" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow" data-i18n="contactEyebrow">05 · Contact</div>
+          <h2 data-i18n="contactTitle">Let's discuss your next AI data project.</h2>
+          <p class="lead" data-i18n="contactLead">Share your target languages, modality, and timeline. We respond promptly over Email, WhatsApp, or WeChat.</p>
+
+          <div class="contact-channels">
+            <div class="contact-row">
+              <span data-i18n="chEmail">Business Email</span>
+              <button type="button" class="copy-btn" id="copyEmail">hello@datavanta.com</button>
+            </div>
+            <div class="contact-row">
+              <span data-i18n="chWhatsapp">WhatsApp</span>
+              <button type="button" class="copy-btn" id="copyWhatsapp">+880 1XXX-XXXXXX</button>
+            </div>
+            <div class="contact-row">
+              <span data-i18n="chWechat">WeChat ID</span>
+              <button type="button" class="copy-btn" id="copyWechat">datavanta_ops</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="field">
+            <label for="fName" data-i18n="fNameLabel">Your Name *</label>
+            <input id="fName" name="name" type="text" required placeholder="Alex Chen">
+          </div>
+          <div class="field">
+            <label for="fCompany" data-i18n="fCompanyLabel">Company</label>
+            <input id="fCompany" name="company" type="text" placeholder="Company name">
+          </div>
+          <div class="field">
+            <label for="fEmail" data-i18n="fEmailLabel">Work Email *</label>
+            <input id="fEmail" name="email" type="email" required placeholder="name@company.com">
+          </div>
+          <div class="field">
+            <label for="fService" data-i18n="fServiceLabel">Service Needed</label>
+            <select id="fService" name="service"></select>
+          </div>
+          <div class="field field--full">
+            <label for="fBrief" data-i18n="fBriefLabel">Project Brief *</label>
+            <textarea id="fBrief" name="brief" required placeholder="Target languages, estimated volume, and timeline..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btnEmail">Send via Email →</button>
+            <button type="button" class="btn btn--secondary" id="btnWhatsapp" data-i18n="btnWhatsapp">WhatsApp</button>
+            <button type="button" class="btn btn--secondary" id="btnWechat" data-i18n="btnWechat">Copy for WeChat</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="brand-mark">D</span>
+          <span>
+            <span class="brand-name">DATAVANTA</span>
+            <span class="brand-sub" data-i18n="brandSub">AI Data Solutions</span>
+          </span>
+        </a>
+
+        <div class="footer-nav">
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#work" data-i18n="navWork">Work</a>
+          <a href="#languages" data-i18n="navLanguages">Languages</a>
+          <a href="#process" data-i18n="navProcess">Process</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> DATAVANTA. <span data-i18n="rights">All rights reserved.</span></span>
+        <span data-i18n="footerTag">Multilingual AI Data Operations</span>
+      </div>
+      <p class="footer-note" data-i18n="disclaimer">
+        DATAVANTA is a provisional brand name. Sample workflows represent operational capabilities; language availability and capacity are confirmed per project.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
